@@ -1,0 +1,745 @@
+ * {
+     margin: 0;
+     padding: 0;
+     box-sizing: border-box;
+ }
+
+ body {
+     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+     background-color: #0a0a0a;
+     color: #fff;
+     overflow-x: hidden;
+ }
+
+ header {
+     position: fixed;
+     top: 0;
+     width: 100%;
+     background: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0) 100%);
+     padding: 20px 50px;
+     display: flex;
+     justify-content: space-between;
+     align-items: right;
+     z-index: 1000;      /*supaya elemen berada di atas elemen-elemen lain.*/
+     transition: background 0.3s;  
+ }
+
+ header.scrolled {  
+     background: #0a0a0a;
+ }
+
+ .logo {
+     font-size: 28px;
+     font-weight: bold;
+     color: #e50914;
+     letter-spacing: 2px;   /*memberi jarak antar huruf*/
+ }
+
+ nav ul {
+     display: flex;
+     list-style: none;
+     gap: 30px;    /*jarak antar item*/
+ }
+
+ nav a {
+     color: #fff;
+     text-decoration: none;
+     font-size: 14px;
+     transition: color 0.3s;
+ }
+
+ nav a:hover {
+     color: #e50914;
+ }
+
+ .header-right {
+     display: flex;
+     align-items: center;
+     gap: 20px;
+ }
+
+ .search-icon,
+ .profile-icon {
+     cursor: pointer;     
+     font-size: 20px;
+ }
+
+ .hero {
+     height: 80vh;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(10, 10, 10, 1)),
+    url("st2.jpg");
+    background-size: cover;
+     background-position: center;
+     display: flex;
+     align-items: center;
+     padding: 0 50px;
+     position: relative;
+ }
+
+ .hero-content {
+     max-width: 600px;
+     margin-top: 80px;
+ }
+
+ .hero-title {
+     font-size: 72px;
+     font-weight: bold;
+     margin-bottom: 20px;
+     text-shadow: 2px 2px 20px rgba(0, 0, 0, 0.8);
+     color: #ff6b35;
+     letter-spacing: 4px;   
+ }
+
+ .hero-meta {
+     display: flex;
+     gap: 20px;
+     margin-bottom: 20px;
+     font-size: 14px;
+ }
+
+ .rating {
+     display: flex;
+     align-items: center;
+     gap: 5px;
+ }
+
+ .stars {
+     color: #ffd700;
+ }
+
+ .hero-description {
+     font-size: 16px;
+     line-height: 1.6;
+     margin-bottom: 30px;
+     opacity: 0.9;
+ }
+
+ .hero-buttons {
+     display: flex;
+     gap: 15px;
+ }
+ 
+ /* ...existing code... */
+
+.hero-reviews {
+    background: rgba(255,255,255,0.03);
+    padding: 14px;
+    border-radius: 8px;
+    max-width: 640px;
+}
+
+.hero-review p {
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* ...existing code... */
+
+ .btn {
+     padding: 12px 30px;
+     border: none;
+     border-radius: 5px;
+     font-size: 16px;
+     font-weight: bold;
+     cursor: pointer;
+     transition: all 0.3s;
+ }
+
+ .btn-primary {
+     background: #e50914;
+     color: #fff;
+ }
+
+ .btn-primary:hover {
+     background: #c40812;
+     transform: scale(1.05);
+ }
+
+ .btn-secondary {
+     background: rgba(255, 255, 255, 0.1);
+     color: #fff;
+     border: 1px solid rgba(255, 255, 255, 0.3);
+ }
+
+ .btn-secondary:hover {
+     background: rgba(255, 255, 255, 0.2);
+ }
+
+ .section {
+     padding: 50px;
+ }
+
+ .section-title {
+     font-size: 28px;
+     margin-bottom: 30px;
+     font-weight: 600;
+ }
+
+ .carousel {
+     position: relative;
+     overflow: hidden;
+ }
+
+ .carousel-container {
+     display: flex;
+     gap: 15px;
+     overflow-x: auto;
+     scroll-behavior: smooth;
+     padding: 10px 0;
+     scrollbar-width: none;
+ }
+
+ .carousel-container::-webkit-scrollbar {
+     display: none;
+ }
+
+ .movie-card {
+     min-width: 200px;
+     height: 300px;
+     border-radius: 8px;
+     overflow: hidden;
+     cursor: pointer;
+     transition: transform 0.3s;
+     position: relative;
+     background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+ }
+
+ .movie-card:hover {
+     transform: scale(1.05);   /*memperbesar elemen*/
+     z-index: 10;
+ }
+
+ .movie-card.wide {
+     min-width: 350px;
+     height: 200px;
+ }
+
+ .movie-poster {
+     width: 100%;
+     height: 100%;
+     object-fit: cover;
+ }
+
+ .movie-overlay {
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     right: 0;
+     background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+     padding: 20px;
+     opacity: 0;
+     transition: opacity 0.3s;
+ }
+
+ .movie-overlay h3 {
+    color: #fff !important;
+}
+
+.movie-overlay p {
+    color: #ccc;
+}
+
+ .movie-card:hover .movie-overlay {
+     opacity: 1;
+ }
+
+ .play-icon {
+     position: absolute;
+     top: 50%;
+     left: 50%;
+     transform: translate(-50%, -50%);
+     width: 60px;
+     height: 60px;
+     background: rgba(229, 9, 20, 0.8);
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     opacity: 0;
+     transition: opacity 0.3s;
+ }
+
+ .movie-card:hover .play-icon {
+     opacity: 1;
+ }
+
+ .play-icon::after {
+     content: '▶';
+     color: white;
+     font-size: 24px;
+     margin-left: 3px;
+ }
+
+ .carousel-nav {
+     position: absolute;
+     top: 50%;
+     transform: translateY(-50%);
+     background: rgba(0, 0, 0, 0.7);
+     color: white;
+     border: none;
+     padding: 20px 15px;
+     cursor: pointer;
+     z-index: 10;
+     font-size: 24px;
+     transition: background 0.3s;
+ }
+
+ .carousel-nav:hover {
+     background: rgba(0, 0, 0, 0.9);
+ }
+
+ .carousel-nav.prev {
+     left: 0;
+ }
+
+ .carousel-nav.next {
+     right: 0;
+ }
+
+ .top-10 .movie-card {
+     position: relative;
+ }
+
+ .featured-large {
+     height: 500px;
+     border-radius: 12px;
+     overflow: hidden;
+     position: relative;
+     background: linear-gradient(135deg, #1a1a2e 0%, #f6f6f8 100%);
+     margin-bottom: 50px;
+ }
+
+ .featured-content {
+     position: absolute;
+     bottom: 40px;
+     left: 40px;
+     max-width: 500px;
+ }
+
+ .featured-title {
+     font-size: 48px;
+     margin-bottom: 15px;
+ }
+
+ .featured-meta {
+     display: flex;
+     gap: 20px;
+     margin-bottom: 15px;
+     font-size: 14px;
+ }
+
+ footer {
+     background: #0a0a0a;
+     padding: 50px;
+     margin-top: 50px;
+     border-top: 1px solid #222;
+ }
+
+ .footer-content {
+     display: grid;
+     grid-template-columns: repeat(4, 1fr);
+     gap: 40px;
+     margin-bottom: 30px;
+ }
+
+ .footer-section h3 {
+     margin-bottom: 20px;
+     color: #e50914;
+ }
+
+ .footer-section ul {
+     list-style: none;
+ }
+
+ .footer-section li {
+     margin-bottom: 10px;
+ }
+
+ .footer-section a {
+     color: #999;
+     text-decoration: none;
+     transition: color 0.3s;
+ }
+
+ .footer-section a:hover {
+     color: #fff;
+ }
+
+ .social-links {
+     display: flex;
+     gap: 15px;
+     margin-top: 20px;
+ }
+
+ .social-icon {
+     width: 40px;
+     height: 40px;
+     background: #333;
+     border-radius: 50%;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     cursor: pointer;
+     transition: background 0.3s;
+ }
+
+ .social-icon:hover {
+     background: #e50914;
+ }
+
+ @media (max-width: 1024px) {
+     header {
+         padding: 20px 30px;
+     }
+
+     nav ul {
+         gap: 20px;
+     }
+
+     .hero-title {
+         font-size: 60px;
+     }
+
+     .section {
+         padding: 40px 30px;
+     }
+
+     .movie-card {
+         min-width: 180px;
+         height: 270px;
+     }
+
+     .movie-card.wide {
+         min-width: 300px;
+         height: 180px;
+     }
+ }
+
+ @media (max-width: 768px) {
+     header {
+         padding: 15px 20px;
+     }
+
+     .logo {
+         font-size: 22px;
+     }
+
+     nav {
+         display: none;
+     }
+
+     .mobile-menu {
+         display: block;
+         font-size: 24px;
+         cursor: pointer;
+     }
+
+     nav.mobile-active {
+         display: block;
+         position: absolute;
+         top: 60px;
+         left: 0;
+         right: 0;
+         background: #0a0a0a;
+         padding: 20px;
+         border-bottom: 1px solid #333;
+     }
+
+     nav.mobile-active ul {
+         flex-direction: column;
+         gap: 15px;
+     }
+
+     .hero {
+         height: 60vh;
+         padding: 0 20px;
+     }
+
+     .hero-title {
+         font-size: 42px;
+         letter-spacing: 2px;
+     }
+
+     .hero-meta {
+         flex-wrap: wrap;
+         gap: 10px;
+         font-size: 12px;
+     }
+
+     .hero-description {
+         font-size: 14px;
+         line-height: 1.5;
+     }
+
+     .hero-buttons {
+         flex-direction: column;
+         width: 100%;
+     }
+
+     .btn {
+         width: 100%;
+         padding: 10px 20px;
+         font-size: 14px;
+     }
+
+     .section {
+         padding: 30px 20px;
+     }
+
+     .section-title {
+         font-size: 22px;
+         margin-bottom: 20px;
+     }
+
+     .movie-card {
+         min-width: 140px;
+         height: 210px;
+     }
+
+     .movie-card.wide {
+         min-width: 250px;
+         height: 150px;
+     }
+
+     .rank-number {
+         font-size: 80px;
+         left: -10px;
+     }
+
+     .carousel-nav {
+         padding: 15px 10px;
+         font-size: 20px;
+     }
+
+     .featured-large {
+         height: 400px;
+     }
+
+     .featured-content {
+         left: 20px;
+         bottom: 20px;
+         max-width: calc(100% - 40px);
+     }
+
+     .featured-title {
+         font-size: 32px;
+     }
+
+     .featured-meta {
+         flex-wrap: wrap;
+         gap: 10px;
+         font-size: 12px;
+     }
+
+     .footer-content {
+         grid-template-columns: 1fr 1fr;
+         gap: 30px;
+     }
+
+     footer {
+         padding: 40px 20px;
+     }
+
+     .play-icon {
+         width: 50px;
+         height: 50px;
+     }
+
+     .play-icon::after {
+         font-size: 20px;
+     }
+ }
+
+ @media (max-width: 480px) {
+     header {
+         padding: 15px;
+     }
+
+     .logo {
+         font-size: 20px;
+     }
+
+     .hero {
+         height: 50vh;
+         padding: 0 15px;
+     }
+
+     .hero-title {
+         font-size: 32px;
+         letter-spacing: 1px;
+     }
+
+     .hero-description {
+         font-size: 13px;
+         margin-bottom: 20px;
+     }
+
+     .section {
+         padding: 25px 15px;
+     }
+
+     .section-title {
+         font-size: 20px;
+     }
+
+     .movie-card {
+         min-width: 120px;
+         height: 180px;
+     }
+
+     .movie-card.wide {
+         min-width: 200px;
+         height: 120px;
+     }
+
+     .rank-number {
+         font-size: 60px;
+         left: -8px;
+     }
+
+     .movie-overlay {
+         padding: 10px;
+         font-size: 12px;
+     }
+
+     .movie-overlay h3 {
+         font-size: 14px;
+     }
+
+     .carousel-nav {
+         padding: 10px 8px;
+         font-size: 18px;
+     }
+
+     .featured-large {
+         height: 350px;
+     }
+
+     .featured-content {
+         left: 15px;
+         bottom: 15px;
+     }
+
+     .featured-title {
+         font-size: 26px;
+     }
+
+     .featured-content p {
+         font-size: 12px;
+     }
+
+     .featured-content .btn {
+         padding: 8px 15px;
+         font-size: 12px;
+     }
+
+     .footer-content {
+         grid-template-columns: 1fr;
+         gap: 25px;
+     }
+
+     .social-icon {
+         width: 35px;
+         height: 35px;
+         font-size: 14px;
+     }
+
+     .play-icon {
+         width: 40px;
+         height: 40px;
+     }
+
+     .play-icon::after {
+         font-size: 16px;
+     }
+ }
+
+ .movie-detail-body {
+    background: #0c0c0c;
+    color: #fff;
+    font-family: Arial;
+    padding: 20px;
+}
+
+.detail-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Back button: fixed di pojok kanan atas untuk halaman review */
+.back-btn {
+    position: fixed;
+    top: 16px;
+    right: 18px;
+    z-index: 2000;
+    padding: 10px 14px;
+    background: #e50914;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+/* responsive adjustment */
+@media (max-width: 480px) {
+    .back-btn {
+        top: 10px;
+        right: 10px;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
+/* ...existing code... */
+
+.movie-detail-container {
+    display: flex;          /* pastikan children menjadi horizontal (side-by-side) */
+    gap: 48px;              
+    align-items: flex-start;
+    flex-wrap: nowrap;      /* jangan pindah ke bawah; tetap disamping */
+    overflow-x: auto;       /* supaya tidak memecah layout pada layar kecil */
+}
+
+/* Pastikan poster & info proporsional */
+.movie-detail-poster {
+    flex: 0 0 320px;        /* fixed width poster */
+    max-width: 40%;
+    height: auto;
+    border-radius: 12px;
+}
+
+.movie-detail-info {
+    flex: 1 1 auto;         /* ambil sisa ruang untuk teks */
+    min-width: 220px;       /* jangan terlalu kecil agar teks tetap rapi */
+}
+
+/* Jika sebelumnya ada responsive rule yang memaksa kolom, hapus atau ubah jadi tidak merubah flex-direction */
+@media (max-width: 768px) {
+    .movie-detail-container {
+        /* jangan ubah ke column jika ingin selalu berdampingan */
+        gap: 24px;
+        flex-wrap: nowrap;  /* tetap disamping; bisa scroll horizontal */
+    }
+
+    .movie-detail-poster {
+        flex: 0 0 240px;
+    }
+
+    .movie-detail-info {
+        min-width: 200px;
+    }
+}
+
+/* ...existing code... */
+.reviews-box {
+    margin-top: 10px;
+}
+
+.reviews-box div {
+    border-bottom: 1px solid #333;
+    padding: 10px 0;
+}

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Town - Stream Your Favorites</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">STRANGER<br>THINGS</h1>
+            <div class="hero-meta">
+                <span class="rating">
+                    <span class="stars">★★★★★</span>
+                    <span>4.8</span>
+                </span>
+                <span>2016</span>
+                <span>4 Seasons</span>
+            </div>
+            <p class="hero-description">
+                When a young boy vanishes, a small town uncovers a mystery involving secret experiments,
+                terrifying supernatural forces and one strange little girl.
+            </p>
+
+            <!-- Pindah tombol di bawah deskripsi & ubah jadi link ke halaman review -->
+            <div class="hero-buttons">
+                <a href="reviewst.html" class="btn btn-primary">Review</a>
+            </div>
+
+        </div>
+    </section>
+<!-- ...existing code... -->
+        </div>
+    </section>
+
+    <!-- NEW RELEASES -->
+    <section class="section">
+        <h2 class="section-title">New Releases</h2>
+        <div class="carousel">
+            <button class="carousel-nav prev" onclick="scrollCarousel('new-releases', -1)">‹</button>
+
+            <div class="carousel-container" id="new-releases">
+                <!-- API akan isi otomatis -->
+            </div>
+
+            <button class="carousel-nav next" onclick="scrollCarousel('new-releases', 1)">›</button>
+        </div>
+    </section>
+
+    <!-- Continue Watching -->
+    <section class="section">
+        <h2 class="section-title">Continue Watching</h2>
+        <div class="carousel">
+            <button class="carousel-nav prev" onclick="scrollCarousel('continue', -1)">‹</button>
+
+            <div class="carousel-container" id="continue">
+                <!-- API akan isi otomatis -->
+            </div>
+
+            <button class="carousel-nav next" onclick="scrollCarousel('continue', 1)">›</button>
+        </div>
+    </section>
+
+    <!-- TOP 10 -->
+    <section class="section top-10">
+        <h2 class="section-title">Top 10</h2>
+        <div class="carousel">
+            <button class="carousel-nav prev" onclick="scrollCarousel('top10', -1)">‹</button>
+
+            <div class="carousel-container" id="top10">
+                <!-- API akan isi otomatis -->
+            </div>
+
+            <button class="carousel-nav next" onclick="scrollCarousel('top10', 1)">›</button>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Genre</h3>
+                <ul>
+                    <li><a href="#">Action</a></li>
+                    <li><a href="#">Adventure</a></li>
+                    <li><a href="#">Comedy</a></li>
+                    <li><a href="#">Mystery</a></li>
+                    <li><a href="#">Thriller</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Categories</h3>
+                <ul>
+                    <li><a href="#">Award Winners</a></li>
+                    <li><a href="#">Asian Dramas</a></li>
+                    <li><a href="#">Documentaries</a></li>
+                    <li><a href="#">Stand-Up</a></li>
+                    <li><a href="#">Horror/SF</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p style="color: #999;">Support@movietown.com</p>
+                <p style="color: #999;">+123 456 7890</p>
+            </div>
+        </div>
+
+        <div style="text-align: center; color: #666; padding-top: 30px; border-top: 1px solid #222;">
+            <p>&copy; 2024 Movie Town. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="home.js"></script>
+
+</body>
+</html>

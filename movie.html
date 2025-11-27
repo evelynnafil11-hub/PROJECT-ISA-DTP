@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Detail</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="movie-detail-body">
+
+    <header class="detail-header">
+        <button onclick="history.back()" class="back-btn">← Back</button>
+        <h1 id="movieTitle">Loading...</h1>
+    </header>
+
+    <div class="movie-detail-container">
+        <img id="moviePoster" class="movie-detail-poster">
+
+        <div class="movie-detail-info">
+            <p><strong>Release Date:</strong> <span id="releaseDate"></span></p>
+            <p><strong>Rating:</strong> <span id="rating"></span></p>
+            <p><strong>Genres:</strong> <span id="genres"></span></p>
+            <p><strong>Duration:</strong> <span id="runtime"></span></p>
+
+            <h2>Overview</h2>
+            <p id="overview"></p>
+
+            <h2>User Reviews</h2>
+            <div id="reviews" class="reviews-box">Loading reviews...</div>
+        </div>
+    </div>
+
+    <script src="movie.js"></script>
+</body>
+</html>
